@@ -73,8 +73,43 @@ echo "publishing $IMAGE:$TAG (and :latest)"
 
 # --pull --no-cache: I do not trust the clever caching tricks in builder and want the latest debian
 container build --pull --no-cache --arch arm64 --arch amd64 --build-arg VERSION="$TAG" -t "$IMAGE:$TAG" -f container/Containerfile .
-container image push "$IMAGE:$TAG"
-container image tag "$IMAGE:$TAG" "$IMAGE:latest"
-container image push "$IMAGE:latest"
+
+# Pushing to ghcr.io fails now and then (400 Bad Request on a blob upload). The
+# image is built by now, so never make me rebuild it: retry, and if that still
+# fails, print the exact commands to finish the job by hand.
+push_steps() {
+    cat >&2 <<STEPS
+
+The image is built and stays in the local store — do NOT rebuild. Finish with:
+
+    container image push $IMAGE:$TAG
+    container image tag $IMAGE:$TAG $IMAGE:latest
+    container image push $IMAGE:latest
+
+(re-run a failed push as often as needed; if it keeps failing, log in again:
+ container registry login ghcr.io)
+STEPS
+}
+
+push() {
+    local attempt
+    for attempt in 1 2 3; do
+        if container image push "$1"; then
+            return 0
+        fi
+        echo "warning: push of $1 failed (attempt $attempt/3)" >&2
+        [ "$attempt" -lt 3 ] && sleep 10
+    done
+    return 1
+}
+
+push_steps
+if ! push "$IMAGE:$TAG" \
+    || ! container image tag "$IMAGE:$TAG" "$IMAGE:latest" \
+    || ! push "$IMAGE:latest"; then
+    echo "error: publishing $IMAGE:$TAG did not finish" >&2
+    push_steps
+    exit 1
+fi
 
 echo "published $IMAGE:$TAG and $IMAGE:latest"
