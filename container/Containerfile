@@ -31,7 +31,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # Pinned with checksums — bump both together.
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "$arch" in \
