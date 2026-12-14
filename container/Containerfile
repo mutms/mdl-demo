@@ -109,12 +109,12 @@ RUN rm -f /usr/share/mdl-demo/poster/README.md
 
 # Mailpit catches all the demo site's outgoing mail (console → Mail card);
 # official release binary. Pinned with checksums — bump both together.
-ARG MAILPIT_VERSION=v1.31.0
+ARG MAILPIT_VERSION=v1.35.1
 RUN set -eux; \
     arch="$(dpkg --print-architecture)"; \
     case "$arch" in \
-        amd64) sha256=076b5ded9a2182842b93e761b9586a1a251445bffe2666f9f22a6dc14470237d ;; \
-        arm64) sha256=db3e685ed59d58354a29a4e7bfd0497f050af771a41e122aabdb0bd4fb915952 ;; \
+        amd64) sha256=f4c0d62fcb32faa9747037990dc7667a255224055c9ed482511448fd85e94e20 ;; \
+        arm64) sha256=50d1fbf5d9bb63c0eb283ec6061ae3bbe22ad37ec18115687303355514730874 ;; \
         *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
     esac; \
     curl -fsSL -o /tmp/mailpit.tgz "https://github.com/axllent/mailpit/releases/download/${MAILPIT_VERSION}/mailpit-linux-${arch}.tar.gz"; \

@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated Go dependencies
 - Switched to the maintained go.yaml.in/yaml/v3
 - Updated htmx to 2.0.11
+- Updated Mailpit to v1.35.1
 
 ## [0.9.6] - 2026-12-10
 
