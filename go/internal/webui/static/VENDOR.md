@@ -6,7 +6,7 @@ guaranteed internet, and it must never reach a CDN.
 
 | File           | Version | Source                                                              | License |
 |----------------|---------|---------------------------------------------------------------------|---------|
-| `htmx.min.js`  | 2.0.10  | `https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js`     | 0BSD    |
+| `htmx.min.js`  | 2.0.11  | `https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js`     | 0BSD    |
 | `pico.min.css` | 2.1.1   | `https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css` | MIT     |
 | `xterm/xterm.js`, `xterm/xterm.css` | 6.0.0 | `https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz` (`lib/`, `css/`) | MIT |
 | `xterm/addon-fit.js` | 0.11.0 | `https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz` | MIT |
@@ -15,7 +15,7 @@ guaranteed internet, and it must never reach a CDN.
 | `xterm/addon-clipboard.js` | 0.2.0 | `https://registry.npmjs.org/@xterm/addon-clipboard/-/addon-clipboard-0.2.0.tgz` | MIT |
 
 ```
-htmx.min.js   sha256  71ea67185bfa8c98c39d31717c6fce5d852370fcdfd129db4543774d3145c0de  size 51238
+htmx.min.js   sha256  d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717  size 52182
 pico.min.css  sha256  fbc9a63fc9fc9f72d12fd7fc9806e11fa9f77ae4f9cad146b27003a1119ba3db  size 83319
 xterm/xterm.js            sha256  98d0973151aff2991d335b1adbbdac2e14da26341abe329d677d4c0034402bdf  size 488630
 xterm/xterm.css           sha256  854a7c0fb70e8b1a083c16797ab827299fb18744f5ad34f227b48337e33293c6  size 7112
