@@ -5,14 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.9.7] - 2026-12-14
 
 ### Changed
 
-- Updated Go dependencies
-- Switched to the maintained go.yaml.in/yaml/v3
-- Updated htmx to 2.0.11
-- Updated Mailpit to v1.35.1
+- Added recipes for recent releases
+- Updated dependencies, htmx and Mailpit
+- Faster site setups: the image also contains the MuTMS plugin repositories
+- Works with mudev 0.5.1
 
 ## [0.9.6] - 2026-12-10
 

@@ -192,17 +192,19 @@ RUN for c in mdl-recipes mdl-plugins; do \
 # that wants no Camp drops this line (or sets MDL_DEMO_NO_CAMP at runtime).
 RUN git clone --depth 1 https://github.com/camp-registry/camp-index /srv/extra/camp
 
-# Local Moodle mirror at mudev's path: every demo site links its Moodle core
-# checkout to it (git alternates), so creating or resetting a site fetches only
-# what the image does not have, instead of cloning Moodle again. About 1 GB, full
-# history; read-only at runtime, so mudev uses it as it is. Configured the way
-# mudev configures mirrors it creates: branches as branches, never pruned. Cloned
-# from a baked local mirror when a fork provides one under assets/repos/.
-RUN src=https://github.com/moodle/moodle.git; \
-    if [ -d /srv/extra/repos/github.com/moodle/moodle ]; then src=/srv/extra/repos/github.com/moodle/moodle; fi; \
-    git clone --bare "$src" /srv/extra/moodle.git \
-    && git -C /srv/extra/moodle.git config remote.origin.fetch '+refs/heads/*:refs/heads/*' \
-    && git -C /srv/extra/moodle.git config gc.pruneExpire never
+# mudev's git cache: Moodle and every MuTMS plugin as bare repos. Each demo
+# site links its checkouts to them (git alternates), so creating or resetting a
+# site fetches only what the image does not have. About 1 GB, mostly Moodle
+# history; read-only at runtime, so mudev uses it as it is. An offline build
+# takes Moodle from its baked mirror under assets/repos/; its plugins point at
+# local mirrors already, so they are not cached.
+RUN install -d /srv/extra/gitcache \
+    && if [ -d /srv/extra/repos/github.com/moodle/moodle ]; then \
+        export GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0=url./srv/extra/repos/github.com/moodle/moodle.insteadOf \
+            GIT_CONFIG_VALUE_0=https://github.com/moodle/moodle.git; \
+    fi \
+    && mudev git cache
 
 # The CLI console (internal/term): a shell as www-data, opening in /srv/projects
 # on a baked AGENTS.md. Only extrarepos/ and extrafiles/ are writable there. /srv/projects itself
